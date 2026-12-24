@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5b43">
+<title>হেদায়েত রাস্তা</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--green:#0b5b43;--deep:#073d30;--gold:#e7bd61;--cream:#fffaf0;--ink:#18352c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f4f7f3;color:var(--ink)}
+header{background:linear-gradient(135deg,var(--deep),var(--green));color:white;padding:24px 18px 30px;border-radius:0 0 26px 26px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border:1px solid #e7bd61;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#ffffff12}
+h1{font-size:24px;margin:0}header p{margin:5px 0 0;color:#e7f2eb;font-size:14px}
+main{max-width:760px;margin:-12px auto 0;padding:0 14px 30px}
+.card{background:white;border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 4px 18px #12351b0b;border:1px solid #e7eee8}
+.section-title{font-size:17px;font-weight:750;margin:0 0 12px}
+.prayer-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{font-size:12px;color:#6b5521;background:#fff3d2;padding:6px 9px;border-radius:99px}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.prayer{background:#f2f7f2;border-radius:12px;padding:11px 8px;text-align:center}.prayer strong{display:block;font-size:14px}.prayer span{font-size:12px;color:#66786e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{border:1px solid #e6eee7;background:#fbfdfb;border-radius:15px;padding:15px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:95px}
+.tile .emoji{font-size:25px;display:block;margin-bottom:7px}.tile b{display:block;font-size:15px}.tile small{color:#718078}
+button{cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.action{background:var(--green);color:white;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700}
+.secondary{background:#eef5ef;color:var(--green);border:1px solid #d8e7dc;border-radius:12px;padding:10px 13px;font:inherit}
+.hidden{display:none}.back{margin-bottom:12px}.muted{color:#718078;font-size:13px;line-height:1.6}
+.counter{font-size:50px;font-weight:800;text-align:center;color:var(--green);padding:15px}
+.center{text-align:center}.dua{font-size:18px;line-height:1.9}
+footer{text-align:center;padding:8px 12px 24px;color:#78857d;font-size:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">☪</div><div><h1>হেদায়েত রাস্তা</h1><p>জ্ঞান, ইবাদত ও সুন্দর জীবনের পথে</p></div></div></header>
+<main>
+<section id="home">
+<div class="card">
+<div class="prayer-top"><div><div class="section-title" style="margin:0">নামাজের সময়</div><div class="muted">আপনার এলাকার সঠিক সময় সেটআপ করার পর দেখানো হবে।</div></div><span class="pill">সেটআপ বাকি</span></div>
+<div class="prayer-grid"><div class="prayer"><strong>ফজর</strong><span>সময় যোগ করতে হবে</span></div><div class="prayer"><strong>যোহর</strong><span>সময় যোগ করতে হবে</span></div><div class="prayer"><strong>আসর</strong><span>সময় যোগ করতে হবে</span></div><div class="prayer"><strong>মাগরিব</strong><span>সময় যোগ করতে হবে</span></div><div class="prayer"><strong>এশা</strong><span>সময় যোগ করতে হবে</span></div><div class="prayer"><strong>কিবলা</strong><span>কম্পাস সেটআপ বাকি</span></div></div>
+</div>
+<div class="section-title" style="padding:2px 4px">আপনার ইসলামিক সঙ্গী</div>
+<div class="grid">
+<button class="tile" onclick="showPage('quran')"><span class="emoji">📖</span><b>আল-কোরআন</b><small>পড়া ও অনুবাদ</small></button>
+<button class="tile" onclick="showPage('dua')"><span class="emoji">🤲</span><b>দোয়া ও যিকির</b><small>দৈনন্দিন আমল</small></button>
+<button class="tile" onclick="showPage('tasbih')"><span class="emoji">📿</span><b>ডিজিটাল তাসবিহ</b><small>যিকির গণনা</small></button>
+<button class="tile" onclick="showPage('hadith')"><span class="emoji">📚</span><b>হাদিস</b><small>নির্ভরযোগ্য সূত্রসহ</small></button>
+<button class="tile" onclick="showPage('calendar')"><span class="emoji">🌙</span><b>ইসলামিক ক্যালেন্ডার</b><small>হিজরি তারিখ</small></button>
+<button class="tile" onclick="showPage('about')"><span class="emoji">ℹ️</span><b>অ্যাপ সম্পর্কে</b><small>পরিচিতি ও পরবর্তী কাজ</small></button>
+</div>
+</section>
+<section id="quran" class="hidden card"><button class="secondary back" onclick="showPage('home')">← হোমে ফিরুন</button><h2>📖 আল-কোরআন</h2><p>এখানে সূরা তালিকা, আরবি পাঠ, বাংলা অনুবাদ ও অডিও যুক্ত করা হবে।</p><p class="muted">পরবর্তী ধাপে নির্ভরযোগ্য ও অনুমতিপ্রাপ্ত ডেটা-উৎস যুক্ত করব, যাতে ভুল বা অসম্পূর্ণ ধর্মীয় তথ্য প্রকাশ না হয়।</p></section>
+<section id="dua" class="hidden card"><button class="secondary back" onclick="showPage('home')">← হোমে ফিরুন</button><h2>🤲 দোয়া ও যিকির</h2><div class="dua">رَبِّ زِدْنِي عِلْمًا</div><p><b>উচ্চারণ:</b> রব্বি যিদনী ইলমা।</p><p><b>অর্থ:</b> হে আমার রব, আমার জ্ঞান বৃদ্ধি করুন।</p><p class="muted">সূত্র: কোরআন, সূরা ত্বা-হা ২০:১১৪।</p></section>
+<section id="tasbih" class="hidden card center"><button class="secondary back" onclick="showPage('home')">← হোমে ফিরুন</button><h2>📿 ডিজিটাল তাসবিহ</h2><p class="muted">আপনার যিকির পড়ে প্রতিবার নিচের বোতাম চাপুন।</p><div class="counter" id="count">0</div><button class="action" onclick="increment()">গণনা +১</button> <button class="secondary" onclick="resetCount()">রিসেট</button></section>
+<section id="hadith" class="hidden card"><button class="secondary back" onclick="showPage('home')">← হোমে ফিরুন</button><h2>📚 হাদিস</h2><p>এই বিভাগে নির্ভরযোগ্য হাদিসের আরবি, বাংলা অর্থ, গ্রন্থ ও হাদিস নম্বর যুক্ত করা হবে।</p><p class="muted">যাচাই ছাড়া কোনো হাদিস বা সূত্র প্রকাশ করা হবে না।</p></section>
+<section id="calendar" class="hidden card"><button class="secondary back" onclick="showPage('home')">← হোমে ফিরুন</button><h2>🌙 ইসলামিক ক্যালেন্ডার</h2><p>হিজরি তারিখ দেখানোর সুবিধা পরবর্তী ধাপে যুক্ত হবে। চাঁদ দেখা ও স্থানীয় ঘোষণার কারণে তারিখে পার্থক্য হতে পারে।</p></section>
+<section id="about" class="hidden card"><button class="secondary back" onclick="showPage('home')">← হোমে ফিরুন</button><h2>হেদায়েত রাস্তা সম্পর্কে</h2><p>ইসলামি জ্ঞান ও দৈনন্দিন ইবাদতের সহায়তার জন্য তৈরি একটি প্রাথমিক সংস্করণ।</p><p class="muted">এটি প্রথম প্রোটোটাইপ। নামাজের সময়, কিবলা, পূর্ণ কোরআন, অডিও এবং যাচাইকৃত হাদিস যুক্ত করা এখনো বাকি।</p></section>
+</main>
+<footer>হেদায়েত রাস্তা · প্রাথমিক সংস্করণ</footer>
+<script>
+function showPage(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+let count=0;function increment(){count++;document.getElementById('count').textContent=count}function resetCount(){count=0;document.getElementById('count').textContent=count}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
